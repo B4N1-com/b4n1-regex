@@ -9,7 +9,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 
@@ -64,7 +63,9 @@ final class Resolver {
             int count;
             while ((count = in.read(buffer)) > 0) digest.update(buffer, 0, count);
         }
-        return HexFormat.of().formatHex(digest.digest());
+        StringBuilder hex = new StringBuilder();
+        for (byte value : digest.digest()) hex.append(String.format("%02x", value));
+        return hex.toString();
     }
 
     static String expected(String sumsText, String asset) {

@@ -121,5 +121,13 @@ public final class RegexClient {
         }
     }
 
-    private record Outcome(String text, int status) {}
+    private static final class Outcome {
+        final String text;
+        final int status;
+
+        Outcome(String text, int status) {
+            this.text = text;
+            this.status = status;
+        }
+    }
 }

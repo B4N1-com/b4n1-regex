@@ -9,9 +9,17 @@
     <Version>0.1.0</Version>
     <PackageId>b4n1-regex</PackageId>
     <Description>A regular-expression engine that cannot hang: thin .NET wrapper around the b4n1-regex binary.</Description>
-    <PackageLicenseExpression>BUSL-1.1</PackageLicenseExpression>
     <Authors>Bani Montoya</Authors>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>false</IncludeSymbols>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="../EULA.txt" Pack="true" PackagePath="/" />
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
 
 </Project>
