@@ -22,7 +22,7 @@
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-regex.svg)](https://packagist.org/packages/b4n1/b4n1-regex)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-regex/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-regex/sdks/go)
 
-> **📖 Full manual — [b4n1-com.github.io/b4n1-regex](https://b4n1-com.github.io/b4n1-regex/) · [docs/manual.md](docs/manual.md)**
+> **📖 Full manual — [docs/manual.md](docs/manual.md)**
 
 </div>
 
