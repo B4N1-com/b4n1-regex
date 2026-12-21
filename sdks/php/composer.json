@@ -1,0 +1,20 @@
+{
+  "name": "b4n1/b4n1-regex",
+  "description": "A regular-expression engine that cannot hang: thin PHP wrapper around the b4n1-regex binary.",
+  "version": "0.1.0",
+  "type": "library",
+  "license": "BUSL-1.1",
+  "authors": [
+    {
+      "name": "Bani Montoya"
+    }
+  ],
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "B4n1Regex\\": "src/"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>B4n1Regex</AssemblyName>
+    <RootNamespace>B4n1Regex</RootNamespace>
+    <Version>0.1.0</Version>
+    <PackageId>b4n1-regex</PackageId>
+    <Description>A regular-expression engine that cannot hang: thin .NET wrapper around the b4n1-regex binary.</Description>
+    <PackageLicenseExpression>BUSL-1.1</PackageLicenseExpression>
+    <Authors>Bani Montoya</Authors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+</Project>

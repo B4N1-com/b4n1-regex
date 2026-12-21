@@ -1,0 +1,24 @@
+{
+  "name": "b4n1-regex",
+  "version": "0.1.0",
+  "description": "A regular-expression engine that cannot hang: thin Node wrapper around the b4n1-regex binary.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "EULA.txt"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/smoke.js"
+  },
+  "keywords": ["regex", "regexp", "thompson-nfa", "redos", "sovereign"],
+  "license": "BUSL-1.1",
+  "author": "Bani Montoya"
+}

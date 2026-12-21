@@ -1,0 +1,60 @@
+B4N1-REGEX — END USER LICENSE AGREEMENT (BINARIES)
+=================================================
+
+Version: 1.0 | Effective: 2026-12-08 | Applies to: b4n1-regex 0.1.0+
+
+This End User License Agreement ("EULA") governs your use of the B4N1
+BINARY ARTIFACTS of b4n1-regex — the precompiled `b4n1-regex` executable and
+any packaged per-language bindings built from the same engine.
+
+The SDK wrapper source files (the thin per-language bindings) are licensed
+under Business Source License 1.1 (BUSL-1.1) — see the LICENSE file
+and each registry's license metadata.
+
+1. DEFINITIONS
+   "Binaries" means the compiled artifacts described above.
+   "SDK" means the BUSL-1.1 licensed wrapper source distributed for each language.
+   "Source" means the implementation, build scripts, internal tests and internal
+   documentation of the B4N1 engine. Source is NOT distributed under this EULA
+   or any other license and remains proprietary.
+
+2. GRANT OF LICENSE
+   Subject to the terms and conditions of this EULA, B4N1 hereby grants you
+   a non-exclusive, non-transferable license to use the Binaries for any
+   lawful purpose, without the right to redistribute, reverse engineer, or
+   modify the Binaries.
+
+3. RESTRICTIONS
+   You may not: (a) redistribute the Binaries as-is or in modified form;
+   (b) use the Binaries in any illegal or unauthorized activity;
+   (c) reverse engineer, decompile, or disassemble the Binaries;
+   (d) remove or alter any copyright or proprietary notices.
+
+4. OUTPUT
+   Text matched, searched or produced through the Binaries belongs to you.
+   B4N1 retains all intellectual property rights over the engine technology
+   itself; the regex engine, its NFA and its step budget remain proprietary.
+
+5. TERMINATION
+   This license is effective until terminated. B4N1 may terminate this EULA
+   at any time if you breach any term. Upon termination, you must cease use
+   of the Binaries and destroy any copies.
+
+6. NO WARRANTY
+   The Binaries are provided "AS IS" without warranties of any kind,
+   either express or implied, including, without limitation, warranties of
+   merchantability, fitness for a particular purpose, or non-infringement.
+
+7. LIMITATION OF LIABILITY
+   To the maximum extent permitted by applicable law, B4N1 shall not be
+   liable for any indirect, incidental, special, consequential, or
+   punitive damages, including without limitation lost profits, data loss,
+   or other damages, resulting from your use or inability to use the Binaries.
+
+8. GOVERNING LAW
+   This EULA shall be governed by the laws of your jurisdiction, excluding
+   conflict of law principles, and you hereby submit to the exclusive
+   jurisdiction of the courts located therein.
+
+9. CONTACT
+   For questions regarding this EULA, contact: regex@b4n1.com

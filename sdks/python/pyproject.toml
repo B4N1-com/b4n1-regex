@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "b4n1-regex"
+version = "0.1.0"
+description = "A regular-expression engine that cannot hang: thin Python wrapper around the b4n1-regex binary."
+authors = [
+    {name = "Bani Montoya", email = "banimontoya@gmail.com"}
+]
+license = "BUSL-1.1"
+license-files = ["LICENSE*", "EULA*"]
+keywords = ["regex", "regexp", "thompson-nfa", "redos", "sovereign"]
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing",
+]
+
+[project.urls]
+Homepage = "https://b4n1.com"
+Repository = "https://github.com/B4N1-com/b4n1-regex"
+
+[project.scripts]
+b4n1regex = "b4n1regex.__main__:main"
+
+[tool.setuptools]
+packages = ["b4n1regex"]
+
+[tool.setuptools.package-data]
+"b4n1regex" = ["README.md"]

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.b4n1</groupId>
+  <artifactId>b4n1-regex</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+
+  <name>b4n1-regex</name>
+  <description>Sovereign transport: sealed UDP frames with HMAC, AEAD and acknowledgements.</description>
+  <url>https://github.com/B4N1-com/b4n1-regex</url>
+
+  <licenses>
+    <license>
+      <name>Business Source License 1.1</name>
+      <url>https://b4n1.com/license</url>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <name>Bani Montoya</name>
+      <email>banimontoya@gmail.com</email>
+      <organization>B4N1</organization>
+    </developer>
+  </developers>
+
+  <scm>
+    <url>https://github.com/B4N1-com/b4n1-regex</url>
+    <connection>scm:git:https://github.com/B4N1-com/b4n1-regex.git</connection>
+    <developerConnection>scm:git:https://github.com/B4N1-com/b4n1-regex.git</developerConnection>
+  </scm>
+
+  <properties>
+    <!-- Java 11: el SDK usa java.net.http y el JDK, sin features de 17.
+         source/target (no `release`): el maven-compiler-plugin por defecto de
+         esta máquina es 3.1 y no entiende `release`; lo ignoraba y compilaba
+         con el default 1.5, que JDK 11 rechaza. -->
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <distributionManagement>
+    <snapshotRepository>
+      <id>central</id>
+      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+    </snapshotRepository>
+    <repository>
+      <id>central</id>
+      <url>https://central.sonatype.com/repository/maven-releases/</url>
+    </repository>
+  </distributionManagement>
+
+  <build>
+    <resources>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.2.1</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals><goal>jar-no-fork</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.6.0</version>
+        <executions>
+          <execution>
+            <id>attach-javadocs</id>
+            <goals><goal>jar</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-gpg-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>sign-artifacts</id>
+            <phase>verify</phase>
+            <goals><goal>sign</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.sonatype.central</groupId>
+        <artifactId>central-publishing-maven-plugin</artifactId>
+        <version>0.11.0</version>
+        <extensions>true</extensions>
+        <configuration>
+          <publishingServerId>central</publishingServerId>
+          <autoPublish>true</autoPublish>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
