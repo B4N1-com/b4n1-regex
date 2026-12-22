@@ -1,6 +1,6 @@
 {
   "name": "b4n1-regex",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A regular-expression engine that cannot hang: thin Node wrapper around the b4n1-regex binary.",
   "main": "index.js",
   "types": "index.d.ts",

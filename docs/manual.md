@@ -62,7 +62,7 @@ b4n1-regex demo
 - `--all` prints every non-overlapping match.
 - `--multiline` makes `^` and `$` match at line boundaries.
 - `--steps N` overrides the default budget of 1,000,000 transitions.
-- `--version` prints `b4n1 regex v0.1.0`.
+- `--version` prints `b4n1 regex v0.1.1`.
 - `licenses` prints the legal notices.
 - `docs` serves this manual from inside the binary.
 - `demo` runs an offline demo, including the ReDoS bomb.

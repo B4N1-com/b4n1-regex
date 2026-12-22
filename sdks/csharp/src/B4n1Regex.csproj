@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>B4n1Regex</AssemblyName>
     <RootNamespace>B4n1Regex</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <PackageId>b4n1-regex</PackageId>
     <Description>A regular-expression engine that cannot hang: thin .NET wrapper around the b4n1-regex binary.</Description>
     <Authors>Bani Montoya</Authors>

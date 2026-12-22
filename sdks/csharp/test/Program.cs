@@ -18,7 +18,7 @@ void Check(string label, Func<bool> probe)
 
 RegexClient client = new RegexClient();
 
-Check("version", () => client.Version().Contains("0.1.0"));
+Check("version", () => client.Version().Contains("0.1.1"));
 Check("manual", () => client.Docs().ToLowerInvariant().Contains("quickstart"));
 Check("manual section", () => client.Docs("quickstart").Length > 0);
 Check("manual list", () => client.DocsList().Contains("quickstart"));

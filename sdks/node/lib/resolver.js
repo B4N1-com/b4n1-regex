@@ -8,7 +8,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const CRATE = 'b4n1-regex';
 const ASSET = 'b4n1regex';
 const PUBLISHED = [

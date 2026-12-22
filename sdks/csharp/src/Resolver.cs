@@ -10,7 +10,7 @@ namespace B4n1Regex
     /// <summary>Locates the engine: explicit path, then verified release asset.</summary>
     internal static class Resolver
     {
-        public const string Version = "0.1.0";
+        public const string Version = "0.1.1";
         public const string Crate = "b4n1-regex";
         public const string Asset = "b4n1regex";
         public const string BinEnv = "B4N1_REGEX_BIN";

@@ -14,7 +14,7 @@ import java.util.Map;
 
 /** Locates the b4n1-regex engine: explicit path, then verified release asset. */
 final class Resolver {
-    static final String VERSION = "0.1.0";
+    static final String VERSION = "0.1.1";
     static final String CRATE = "b4n1-regex";
     static final String ASSET = "b4n1regex";
     static final String BIN_ENV = "B4N1_REGEX_BIN";

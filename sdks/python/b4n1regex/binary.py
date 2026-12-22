@@ -8,7 +8,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 CRATE = "b4n1-regex"
 ASSET = "b4n1regex"
 PUBLISHED = ("linux-amd64", "linux-arm64", "linux-ia32",

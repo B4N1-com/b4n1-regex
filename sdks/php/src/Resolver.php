@@ -3,7 +3,7 @@
  * Resolver — where the engine comes from when the package does not embed it.
  *
  * B4N1_REGEX_BIN always wins (offline gate). Otherwise the release asset of
- * tag v0.1.0 is downloaded, verified against its SHA256SUMS, and cached.
+ * tag v0.1.1 is downloaded, verified against its SHA256SUMS, and cached.
  */
 declare(strict_types=1);
 
@@ -16,7 +16,7 @@ final class ResolverError extends \RuntimeException
 final class Resolver
 {
     public const CRATE = 'b4n1-regex';
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
     public const BIN_ENV = 'B4N1_REGEX_BIN';
     public const LEGACY_ENV = 'B4N1REGEX_BIN_PATH';
     public const CACHE_ENV = 'B4N1_REGEX_CACHE_DIR';

@@ -8,7 +8,7 @@ require "uri"
 module B4n1Regex
   # Locates the engine: explicit path, then verified release asset cached.
   module Resolver
-    VERSION = "0.1.0"
+    VERSION = "0.1.1"
     CRATE = "b4n1-regex"
     ASSET = "b4n1regex"
     PUBLISHED = %w[linux-amd64 linux-arm64 linux-ia32 macos-x64 macos-arm64

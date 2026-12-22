@@ -16,7 +16,7 @@ function check(string $label, bool $condition): void
 }
 
 $client = new Client();
-check('version', str_contains($client->version(), '0.1.0'));
+check('version', str_contains($client->version(), '0.1.1'));
 check('manual', str_contains(strtolower($client->docs()), 'quickstart'));
 check('manual section', $client->docs('quickstart') !== '');
 check('manual list', str_contains($client->docs(null, true), 'quickstart'));

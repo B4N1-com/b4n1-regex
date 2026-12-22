@@ -18,7 +18,7 @@ import (
 func main() {
 	client, _ := b4n1regex.New()
 	version, _ := client.Version()
-	fmt.Println(version) // b4n1 regex v0.1.0
+	fmt.Println(version) // b4n1 regex v0.1.1
 	ok, _ := client.IsMatch("[0-9]+", "abc123", b4n1regex.Options{})
 	fmt.Println(ok) // true
 	hit, _ := client.Find("[0-9]+", "abc123def45", b4n1regex.Options{})
@@ -28,7 +28,7 @@ func main() {
 
 Set `B4N1_REGEX_BIN` to use a local engine binary. Otherwise the package
 downloads the matching release asset, verifies it against `SHA256SUMS`, and
-caches it under `~/.cache/b4n1/b4n1-regex/0.1.0/`.
+caches it under `~/.cache/b4n1/b4n1-regex/0.1.1/`.
 
 Invalid patterns return a typed `ResolveError` with the engine's
 `urn:b4n1:error:regex-*` code.

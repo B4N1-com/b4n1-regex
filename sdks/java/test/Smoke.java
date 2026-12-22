@@ -9,7 +9,7 @@ public final class Smoke {
 
     public static void main(String[] args) {
         RegexClient client = new RegexClient();
-        check("version", client.version().contains("0.1.0"));
+        check("version", client.version().contains("0.1.1"));
         check("manual", client.docs(null).toLowerCase().contains("quickstart"));
         check("manual section", !client.docs("quickstart").isEmpty());
         check("manual list", client.docsList().contains("quickstart"));
