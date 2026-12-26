@@ -13,7 +13,7 @@ import (
 )
 
 const (
-	Version   = "0.1.1"
+	Version   = "0.1.2"
 	assetBase = "b4n1regex"
 	defaultURL = "https://github.com/B4N1-com/b4n1-regex/releases/download"
 )

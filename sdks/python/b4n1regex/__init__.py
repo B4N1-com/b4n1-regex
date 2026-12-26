@@ -9,7 +9,7 @@ import subprocess
 
 from .binary import get_b4n1regex_binary, get_b4n1regex_version, resolve, run
 
-SDK_VERSION = "0.1.1"
+SDK_VERSION = "0.1.2"
 __version__ = SDK_VERSION
 __author__ = "Bani Montoya"
 
