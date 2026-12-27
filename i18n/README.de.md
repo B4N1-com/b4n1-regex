@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../b4n1regex_presentation.png" alt="b4n1-regex — Eine Regex-Engine, die nicht hängen bleiben kann." width="100%" />
+  <img src="../b4n1regex_presentation.png" alt="b4n1-regex — A regular-expression engine that cannot hang." width="100%" />
 </p>
 
 <div align="center">
@@ -8,68 +8,81 @@
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
 
-**Eine Regex-Engine, die nicht hängen bleiben kann. Eine vorkompilierte Engine, sieben schlanke SDK-Hüllen. Kein Backtracking, kein Wächter, kein Bauen auf deinem Rechner.**
+**Eine Engine für reguläre Ausdrücke, die nicht hängen bleiben kann. Eine vorkompilierte Engine, sieben Thin SDK Wrapper. Kein Zurückverfolgen, kein Beobachter, keine Builds auf Ihrem Computer.**
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-regex.svg)](https://pypi.org/project/b4n1-regex/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-regex.svg)](https://pypi.org/project/b4n1-regex/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-regex.svg)](https://pepy.tech/project/b4n1-regex)
-[![npm](https://img.shields.io/npm/v/b4n1-regex.svg)](https://www.npmjs.com/package/b4n1-regex)
-[![npm downloads](https://img.shields.io/npm/dm/b4n1-regex.svg)](https://www.npmjs.com/package/b4n1-regex)
 [![NuGet](https://img.shields.io/nuget/v/b4n1-regex.svg)](https://www.nuget.org/packages/b4n1-regex)
 [![NuGet downloads](https://img.shields.io/nuget/dt/b4n1-regex.svg)](https://www.nuget.org/packages/b4n1-regex)
 [![RubyGems](https://img.shields.io/gem/v/b4n1-regex.svg)](https://rubygems.org/gems/b4n1-regex)
-[![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-regex.svg)](https://packagist.org/packages/b4n1/b4n1-regex)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-regex/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-regex/sdks/go)
 
-> **📖 Vollständiges Handbuch — [docs/manual.md](../docs/manual.md)**
+> **📖 Vollständiges Handbuch – [docs/manual.md](../docs/manual.md)**
 
 </div>
 
 ---
 
-## 📦 Installation
+## 📦 Installation – 7 Sprachen, 1 Engine
 
-Alle sieben Pakete nutzen dieselbe Engine und laden beim ersten Aufruf das passende Werkzeug für deine Plattform, geprüft per SHA-256.
-
-| Registry | Language | Package | Command |
+| Registrierung | Sprache | Paket | Befehl |
 |----------|----------|---------|---------|
-| **PyPI** | Python 3.10+ | `b4n1-regex` | `pip install b4n1-regex` |
-| **npm** | Node.js 18+ | `b4n1-regex` | `npm install b4n1-regex` |
+| **PyPI** | Python 3.8+ | `b4n1-regex` | `pip install b4n1-regex` |
 | **NuGet** | .NET / C# | `b4n1-regex` | `dotnet add package b4n1-regex` |
 | **RubyGems** | Ruby | `b4n1-regex` | `gem install b4n1-regex` |
-| **Packagist** | PHP 8.1+ | `b4n1/b4n1-regex` | `composer require b4n1/b4n1-regex` |
-| **Maven Central** | Java 11+ | `com.b4n1:b4n1-regex` | add the Maven dependency |
 | **Go** | Go 1.21+ | `b4n1-regex/sdks/go` | `go get github.com/B4N1-com/b4n1-regex/sdks/go` |
+
+Jedes Paket verwendet die **gleiche Engine** (vorkompiliert, kein Compiler erforderlich). Die SDKs sind dünne Wrapper, die die Engine für Ihre Plattform erzeugen. Es wird von heruntergeladen GitHub Freigabe bei der ersten Verwendung und überprüft gegen seine `SHA256SUMS`.
+
+Noch nicht veröffentlicht: npm (`b4n1-regex`), Packagist (`b4n1/b4n1-regex`) Und Maven Zentral (`com.b4n1:b4n1-regex`). Der Go Modul hat noch kein Versions-Tag, also `go get` wird zum neuesten Commit aufgelöst.
 
 ---
 
 ## 🚀 Schnellstart
 
 ```bash
-b4n1-regex '[0-9]+' --text 'abc123'
-b4n1-regex '[0-9]+' --text 'abc123def45' --find
-b4n1-regex '[0-9]+' --text 'abc123def45' --all
+b4n1-regex '[0-9]+' --text 'abc123'               # match, exit 0
+b4n1-regex '[0-9]+' --text 'abc123def45' --find   # 3-6
+b4n1-regex '[0-9]+' --text 'abc123def45' --all    # 3-6 and 9-11
+b4n1-regex '(a+)+$' --text 'aaaa...b'             # linear, never hangs
 ```
 
 ```python
+# Python
 from b4n1regex import RegexClient
+
 client = RegexClient()
-print(client.is_match("[0-9]+", "abc123"))
-print(client.find("[0-9]+", "abc123def45"))
+print(client.is_match("[0-9]+", "abc123"))       # True
+print(client.find("[0-9]+", "abc123def45"))      # (3, 6)
+print(client.find_all("[0-9]+", "abc123def45"))  # [(3, 6), (9, 11)]
 ```
+
+```javascript
+// Node.js
+const { RegexClient } = require('b4n1-regex');
+const client = new RegexClient();
+console.log(client.find('[0-9]+', 'abc123def45')); // [3, 6]
+```
+
+Ungültige Muster werden mit Code beendet `2` und eine getippte `urn:b4n1:error:regex-*` Code; Eine Suche, die über ihr Budget hinausgeht, hört auf `regex-step-budget` statt zu hängen.
 
 ---
 
-## 🛡️ Was sie tut
+## 🛡️ Was es bewirkt
 
-- Ein Thompson-NFA lässt alle Alternativen gemeinsam voranschreiten: Die Kosten sind Zustände × Textlänge, nie exponentiell. Ein Schrittbudget stoppt ein krankhaftes Muster mit einem typisierten Fehler.
+- **Kein Zurückverfolgen**: Ein Thompson NFA treibt alle Alternativen gemeinsam voran; Die Kosten sind Zustände × Textlänge, niemals exponentiell.
+- **Schrittbudget**: Ein pathologisches Muster schlägt schnell mit einem Tippfehler fehl, anstatt die CPU zu belasten.
+- **Zeichenversätze**: `año` zählt Zeichen, nicht Bytes, daher ist das Aufteilen nach Offset bei Unicode-Text sicher.
+- **Klein und eigenständig**: eine vorkompilierte Engine, sieben Thin Wrapper, keine Laufzeitabhängigkeiten.
+- **Offline-Handbuch**: `b4n1-regex docs` Bietet das vollständige Handbuch aus dem Inneren des Motors.
 
 ---
 
 ## 🖥 Plattformunterstützung
 
-| Platform | Architectures |
+| Plattform | Architekturen |
 |----------|---------------|
 | **Linux** | x86_64, arm64, x86 |
 | **macOS** | x86_64, arm64 |
@@ -79,10 +92,11 @@ print(client.find("[0-9]+", "abc123def45"))
 
 ## 📚 Dokumentation
 
-- [docs/manual.md](../docs/manual.md)
+- [Handbuch](../docs/manual.md) – Schnellstart, die Musterteilmenge, die CLI Referenz, Tippfehler und Grenzen.
+- [Beispiele](../examples/README.md) – ein ausführbares Beispiel pro Sprache.
 
 ---
 
 ## 📄 Lizenz
 
-Business Source License 1.1 — [LICENSE](../LICENSE) · [EULA.txt](../EULA.txt) · [THIRD-PARTY-NOTICES.txt](../THIRD-PARTY-NOTICES.txt)
+Business Source-Lizenz 1.1 – siehe [LIZENZ](../LICENSE) Und [EULA.txt](../EULA.txt). Hinweise Dritter in [THIRD-PARTY-NOTICES.txt](../THIRD-PARTY-NOTICES.txt).

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../b4n1regex_presentation.png" alt="b4n1-regex — एक रेगुलर-एक्सप्रेशन इंजन जिसे हैंग नहीं किया जा सकता।" width="100%" />
+  <img src="../b4n1regex_presentation.png" alt="b4n1-regex — A regular-expression engine that cannot hang." width="100%" />
 </p>
 
 <div align="center">
@@ -8,81 +8,95 @@
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
 
-**एक रेगुलर-एक्सप्रेशन इंजन जिसे हैंग नहीं किया जा सकता। एक प्रीकंपाइल्ड इंजन, सात पतले SDK रैपर। कोई बैकट्रैकिंग नहीं, कोई वॉचर नहीं, आपकी मशीन पर कोई बिल्ड नहीं।**
+**एक रेगुलर-एक्सप्रेशन इंजन जो रुक नहीं सकता। एक पूर्व संकलित इंजन, सात पतले SDK रैपर. आपकी मशीन पर कोई पीछे हटने वाला, कोई देखने वाला, कोई निर्माण नहीं।**
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-regex.svg)](https://pypi.org/project/b4n1-regex/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-regex.svg)](https://pypi.org/project/b4n1-regex/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-regex.svg)](https://pepy.tech/project/b4n1-regex)
-[![npm](https://img.shields.io/npm/v/b4n1-regex.svg)](https://www.npmjs.com/package/b4n1-regex)
-[![npm downloads](https://img.shields.io/npm/dm/b4n1-regex.svg)](https://www.npmjs.com/package/b4n1-regex)
 [![NuGet](https://img.shields.io/nuget/v/b4n1-regex.svg)](https://www.nuget.org/packages/b4n1-regex)
 [![NuGet downloads](https://img.shields.io/nuget/dt/b4n1-regex.svg)](https://www.nuget.org/packages/b4n1-regex)
 [![RubyGems](https://img.shields.io/gem/v/b4n1-regex.svg)](https://rubygems.org/gems/b4n1-regex)
-[![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-regex.svg)](https://packagist.org/packages/b4n1/b4n1-regex)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-regex/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-regex/sdks/go)
 
-> **📖 पूरा मैनुअल — [docs/manual.md](../docs/manual.md)**
+> **📖 पूर्ण मैनुअल - [docs/manual.md](../docs/manual.md)**
 
 </div>
 
 ---
 
-## 📦 इंस्टॉलेशन
+## 📦 इंस्टालेशन - 7 भाषाएँ, 1 इंजन
 
-सभी सात पैकेज एक ही इंजन का उपयोग करते हैं और पहले उपयोग पर आपके प्लेटफ़ॉर्म का बाइनरी SHA-256 सत्यापन के साथ डाउनलोड करते हैं।
-
-| Registry | Language | Package | Command |
+| रजिस्ट्री | भाषा | पैकेट | आज्ञा |
 |----------|----------|---------|---------|
-| **PyPI** | Python 3.10+ | `b4n1-regex` | `pip install b4n1-regex` |
-| **npm** | Node.js 18+ | `b4n1-regex` | `npm install b4n1-regex` |
+| **PyPI** | Python 3.8+ | `b4n1-regex` | `pip install b4n1-regex` |
 | **NuGet** | .NET / C# | `b4n1-regex` | `dotnet add package b4n1-regex` |
 | **RubyGems** | Ruby | `b4n1-regex` | `gem install b4n1-regex` |
-| **Packagist** | PHP 8.1+ | `b4n1/b4n1-regex` | `composer require b4n1/b4n1-regex` |
-| **Maven Central** | Java 11+ | `com.b4n1:b4n1-regex` | add the Maven dependency |
 | **Go** | Go 1.21+ | `b4n1-regex/sdks/go` | `go get github.com/B4N1-com/b4n1-regex/sdks/go` |
+
+प्रत्येक पैकेज **समान इंजन** का उपयोग करता है (पूर्व संकलित, किसी कंपाइलर की आवश्यकता नहीं)। एसडीके पतले रैपर होते हैं जो आपके प्लेटफ़ॉर्म के लिए इंजन तैयार करते हैं। इसे से डाउनलोड किया गया है GitHub पहले उपयोग पर जारी करें और इसके विरुद्ध सत्यापित करें `SHA256SUMS`.
+
+अभी तक प्रकाशित नहीं हुआ: npm (`b4n1-regex`), Packagist (`b4n1/b4n1-regex`) और Maven सेंट्रल (`com.b4n1:b4n1-regex`). Go मॉड्यूल में अभी तक कोई संस्करण टैग नहीं है, इसलिए `go get` नवीनतम प्रतिबद्धता का समाधान करता है।
 
 ---
 
-## 🚀 क्विक स्टार्ट
+## 🚀 त्वरित शुरुआत
 
 ```bash
-b4n1-regex '[0-9]+' --text 'abc123'
-b4n1-regex '[0-9]+' --text 'abc123def45' --find
-b4n1-regex '[0-9]+' --text 'abc123def45' --all
+b4n1-regex '[0-9]+' --text 'abc123'               # match, exit 0
+b4n1-regex '[0-9]+' --text 'abc123def45' --find   # 3-6
+b4n1-regex '[0-9]+' --text 'abc123def45' --all    # 3-6 and 9-11
+b4n1-regex '(a+)+$' --text 'aaaa...b'             # linear, never hangs
 ```
 
 ```python
+# Python
 from b4n1regex import RegexClient
+
 client = RegexClient()
-print(client.is_match("[0-9]+", "abc123"))
-print(client.find("[0-9]+", "abc123def45"))
+print(client.is_match("[0-9]+", "abc123"))       # True
+print(client.find("[0-9]+", "abc123def45"))      # (3, 6)
+print(client.find_all("[0-9]+", "abc123def45"))  # [(3, 6), (9, 11)]
 ```
+
+```javascript
+// Node.js
+const { RegexClient } = require('b4n1-regex');
+const client = new RegexClient();
+console.log(client.find('[0-9]+', 'abc123def45')); // [3, 6]
+```
+
+अमान्य पैटर्न कोड के साथ बाहर निकलते हैं `2` और एक टाइप किया हुआ `urn:b4n1:error:regex-*` कोड; इसके चरणबद्ध बजट से परे एक खोज रुक जाती है `regex-step-budget` फाँसी देने के बजाय.
 
 ---
 
 ## 🛡️ यह क्या करता है
 
-- Thompson NFA सभी विकल्पों को साथ आगे बढ़ाता है: लागत स्थितियाँ × पाठ की लंबाई है, कभी घातांकीय नहीं। स्टेप बजट एक टाइप त्रुटि के साथ पैथोलॉजिकल पैटर्न रोक देता है।
+- **कोई पीछे नहीं हटना**: थॉम्पसन एनएफए हर विकल्प को एक साथ आगे बढ़ाता है; लागत राज्य × पाठ की लंबाई है, कभी भी घातीय नहीं।
+- **स्टेप बजट**: पैथोलॉजिकल पैटर्न सीपीयू को जलाने के बजाय टाइप की गई त्रुटि के साथ तेजी से विफल हो जाता है।
+- **चरित्र ऑफसेट**: `año` वर्णों की गिनती करता है, बाइट्स की नहीं, इसलिए ऑफसेट द्वारा स्लाइस करना यूनिकोड टेक्स्ट पर सुरक्षित है।
+- **छोटा और स्व-निहित**: एक पूर्व संकलित इंजन, सात पतले रैपर, शून्य रनटाइम निर्भरता।
+- **ऑफ़लाइन मैनुअल**: `b4n1-regex docs` इंजन के अंदर से पूरा मैनुअल परोसता है।
 
 ---
 
-## 🖥 प्लेटफ़ॉर्म समर्थन
+## 🖥 प्लेटफार्म समर्थन
 
-| Platform | Architectures |
+| प्लैटफ़ॉर्म | वास्तुकला |
 |----------|---------------|
-| **Linux** | x86_64, arm64, x86 |
-| **macOS** | x86_64, arm64 |
+| **Linux** | x86_64, आर्म64, x86 |
+| **macOS** | x86_64, आर्म64 |
 | **Windows** | x86_64, x86 |
 
 ---
 
-## 📚 दस्तावेज़
+## 📚 दस्तावेज़ीकरण
 
-- [docs/manual.md](../docs/manual.md)
+- [नियमावली](../docs/manual.md) - त्वरित शुरुआत, पैटर्न सबसेट, CLI संदर्भ, टाइप की गई त्रुटियाँ और सीमाएँ।
+- [उदाहरण](../examples/README.md) - प्रति भाषा एक चलने योग्य उदाहरण।
 
 ---
 
-## 📄 लाइसेंस
+## 📄लाइसेंस
 
-Business Source License 1.1 — [LICENSE](../LICENSE) · [EULA.txt](../EULA.txt) · [THIRD-PARTY-NOTICES.txt](../THIRD-PARTY-NOTICES.txt)
+बिजनेस सोर्स लाइसेंस 1.1 - देखें [लाइसेंस](../LICENSE) और [EULA।TXT](../EULA.txt). [THIRD-PARTY-NOTICES.txt में तृतीय-पक्ष नोटिस](../THIRD-PARTY-NOTICES.txt).

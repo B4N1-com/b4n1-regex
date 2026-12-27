@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../b4n1regex_presentation.png" alt="b4n1-regex — Un motor de expresiones regulares que no se puede colgar." width="100%" />
+  <img src="../b4n1regex_presentation.png" alt="b4n1-regex — A regular-expression engine that cannot hang." width="100%" />
 </p>
 
 <div align="center">
@@ -8,18 +8,15 @@
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
 
-**Un motor de expresiones regulares que no se puede colgar. Un motor precompilado, siete envoltorios SDK finos. Sin retroceso exponencial, sin vigilante, sin compilaciones en tu máquina.**
+**Un motor de expresiones regulares que no se puede bloquear. Un motor precompilado, siete delgados SDK envoltorios. Sin retroceso, sin observador, sin compilaciones en tu máquina.**
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-regex.svg)](https://pypi.org/project/b4n1-regex/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-regex.svg)](https://pypi.org/project/b4n1-regex/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-regex.svg)](https://pepy.tech/project/b4n1-regex)
-[![npm](https://img.shields.io/npm/v/b4n1-regex.svg)](https://www.npmjs.com/package/b4n1-regex)
-[![npm downloads](https://img.shields.io/npm/dm/b4n1-regex.svg)](https://www.npmjs.com/package/b4n1-regex)
 [![NuGet](https://img.shields.io/nuget/v/b4n1-regex.svg)](https://www.nuget.org/packages/b4n1-regex)
 [![NuGet downloads](https://img.shields.io/nuget/dt/b4n1-regex.svg)](https://www.nuget.org/packages/b4n1-regex)
 [![RubyGems](https://img.shields.io/gem/v/b4n1-regex.svg)](https://rubygems.org/gems/b4n1-regex)
-[![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-regex.svg)](https://packagist.org/packages/b4n1/b4n1-regex)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-regex/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-regex/sdks/go)
 
 > **📖 Manual completo — [docs/manual.md](../docs/manual.md)**
@@ -28,48 +25,64 @@
 
 ---
 
-## 📦 Instalación
+## 📦 Instalación: 7 idiomas, 1 motor
 
-Los siete paquetes usan el mismo motor y descargan el binario de tu plataforma en el primer uso, verificado con SHA-256.
-
-| Registry | Language | Package | Command |
+| Registro | Idioma | Paquete | Dominio |
 |----------|----------|---------|---------|
-| **PyPI** | Python 3.10+ | `b4n1-regex` | `pip install b4n1-regex` |
-| **npm** | Node.js 18+ | `b4n1-regex` | `npm install b4n1-regex` |
+| **PyPI** | Python 3.8+ | `b4n1-regex` | `pip install b4n1-regex` |
 | **NuGet** | .NET / C# | `b4n1-regex` | `dotnet add package b4n1-regex` |
 | **RubyGems** | Ruby | `b4n1-regex` | `gem install b4n1-regex` |
-| **Packagist** | PHP 8.1+ | `b4n1/b4n1-regex` | `composer require b4n1/b4n1-regex` |
-| **Maven Central** | Java 11+ | `com.b4n1:b4n1-regex` | add the Maven dependency |
 | **Go** | Go 1.21+ | `b4n1-regex/sdks/go` | `go get github.com/B4N1-com/b4n1-regex/sdks/go` |
+
+Cada paquete utiliza el **mismo motor** (precompilado, no se necesita compilador). Los SDK son envoltorios finos que generan el motor de su plataforma. Se descarga del GitHub lanzamiento en el primer uso y verificado contra su `SHA256SUMS`.
+
+Aún no publicado: npm (`b4n1-regex`), Packagist (`b4n1/b4n1-regex`) y Maven Centro (`com.b4n1:b4n1-regex`). El Go El módulo aún no tiene etiqueta de versión, por lo que `go get` se resuelve en la última confirmación.
 
 ---
 
 ## 🚀 Inicio rápido
 
 ```bash
-b4n1-regex '[0-9]+' --text 'abc123'
-b4n1-regex '[0-9]+' --text 'abc123def45' --find
-b4n1-regex '[0-9]+' --text 'abc123def45' --all
+b4n1-regex '[0-9]+' --text 'abc123'               # match, exit 0
+b4n1-regex '[0-9]+' --text 'abc123def45' --find   # 3-6
+b4n1-regex '[0-9]+' --text 'abc123def45' --all    # 3-6 and 9-11
+b4n1-regex '(a+)+$' --text 'aaaa...b'             # linear, never hangs
 ```
 
 ```python
+# Python
 from b4n1regex import RegexClient
+
 client = RegexClient()
-print(client.is_match("[0-9]+", "abc123"))
-print(client.find("[0-9]+", "abc123def45"))
+print(client.is_match("[0-9]+", "abc123"))       # True
+print(client.find("[0-9]+", "abc123def45"))      # (3, 6)
+print(client.find_all("[0-9]+", "abc123def45"))  # [(3, 6), (9, 11)]
 ```
+
+```javascript
+// Node.js
+const { RegexClient } = require('b4n1-regex');
+const client = new RegexClient();
+console.log(client.find('[0-9]+', 'abc123def45')); // [3, 6]
+```
+
+Los patrones no válidos salen con código `2` y un mecanografiado `urn:b4n1:error:regex-*` código; una búsqueda más allá de su presupuesto de pasos se detiene con `regex-step-budget` en lugar de colgar.
 
 ---
 
 ## 🛡️ Qué hace
 
-- Un NFA de Thompson avanza todas las alternativas a la vez: el coste es estados × longitud, nunca exponencial. El presupuesto de pasos corta un patrón patológico con un error tipado.
+- **Sin retroceso**: una NFA de Thompson avanza todas las alternativas juntas; El costo es estados × longitud del texto, nunca exponencial.
+- **Presupuesto de pasos**: un patrón patológico falla rápidamente con un error escrito en lugar de quemar la CPU.
+- **Compensaciones de caracteres**: `año` cuenta caracteres, no bytes, por lo que cortar por desplazamiento es seguro en texto Unicode.
+- **Pequeño y autónomo**: un motor precompilado, siete contenedores delgados, cero dependencias de tiempo de ejecución.
+- **Manual sin conexión**: `b4n1-regex docs` Sirve el manual completo desde el interior del motor.
 
 ---
 
-## 🖥 Soporte de plataformas
+## 🖥 Soporte de plataforma
 
-| Platform | Architectures |
+| Plataforma | Arquitecturas |
 |----------|---------------|
 | **Linux** | x86_64, arm64, x86 |
 | **macOS** | x86_64, arm64 |
@@ -79,10 +92,11 @@ print(client.find("[0-9]+", "abc123def45"))
 
 ## 📚 Documentación
 
-- [docs/manual.md](../docs/manual.md)
+- [Manual](../docs/manual.md) — inicio rápido, el subconjunto de patrones, el CLI referencia, errores tipográficos y límites.
+- [Ejemplos](../examples/README.md) - un ejemplo ejecutable por idioma.
 
 ---
 
 ## 📄 Licencia
 
-Business Source License 1.1 — [LICENSE](../LICENSE) · [EULA.txt](../EULA.txt) · [THIRD-PARTY-NOTICES.txt](../THIRD-PARTY-NOTICES.txt)
+Licencia de origen empresarial 1.1: consulte [LICENCIA](../LICENSE) y [EULA.TXT](../EULA.txt). Avisos de terceros en [NOTICIAS-TERCEROS.txt](../THIRD-PARTY-NOTICES.txt).
