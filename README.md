@@ -19,7 +19,6 @@
 [![NuGet](https://img.shields.io/nuget/v/b4n1-regex.svg)](https://www.nuget.org/packages/b4n1-regex)
 [![NuGet downloads](https://img.shields.io/nuget/dt/b4n1-regex.svg)](https://www.nuget.org/packages/b4n1-regex)
 [![RubyGems](https://img.shields.io/gem/v/b4n1-regex.svg)](https://rubygems.org/gems/b4n1-regex)
-[![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-regex.svg)](https://packagist.org/packages/b4n1/b4n1-regex)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-regex/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-regex/sdks/go)
 
 > **📖 Full manual — [docs/manual.md](docs/manual.md)**
@@ -32,15 +31,14 @@
 
 | Registry | Language | Package | Command |
 |----------|----------|---------|---------|
-| **PyPI** | Python 3.10+ | `b4n1-regex` | `pip install b4n1-regex` |
-| **npm** | Node.js 18+ | `b4n1-regex` | `npm install b4n1-regex` |
+| **PyPI** | Python 3.8+ | `b4n1-regex` | `pip install b4n1-regex` |
 | **NuGet** | .NET / C# | `b4n1-regex` | `dotnet add package b4n1-regex` |
 | **RubyGems** | Ruby | `b4n1-regex` | `gem install b4n1-regex` |
-| **Packagist** | PHP 8.1+ | `b4n1/b4n1-regex` | `composer require b4n1/b4n1-regex` |
-| **Maven Central** | Java 11+ | `com.b4n1:b4n1-regex` | add the Maven dependency |
 | **Go** | Go 1.21+ | `b4n1-regex/sdks/go` | `go get github.com/B4N1-com/b4n1-regex/sdks/go` |
 
-All seven packages use the **same engine** (precompiled, no compiler needed). The SDKs are thin wrappers that spawn the engine for your platform. It is downloaded from the GitHub release on first use and verified against its `SHA256SUMS`.
+Every package uses the **same engine** (precompiled, no compiler needed). The SDKs are thin wrappers that spawn the engine for your platform. It is downloaded from the GitHub release on first use and verified against its `SHA256SUMS`.
+
+Not published yet: npm (`b4n1-regex`), Packagist (`b4n1/b4n1-regex`) and Maven Central (`com.b4n1:b4n1-regex`). The Go module has no version tag yet, so `go get` resolves to the latest commit.
 
 ---
 

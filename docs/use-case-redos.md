@@ -17,7 +17,7 @@ exponencial. La misma bomba que cuelga a otros motores aquí responde en
 pip install b4n1-regex
 ```
 
-Hay paquete en PyPI, npm, NuGet, RubyGems, Packagist y Go (ver el README del
+Hay paquete en PyPI, NuGet y RubyGems, más el módulo Go (ver el README del
 producto para los comandos de cada registro).
 
 ## Verlo
