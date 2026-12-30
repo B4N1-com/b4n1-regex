@@ -19,8 +19,8 @@ puts client.docs(section: "quickstart")
 ```
 
 Set `B4N1_REGEX_BIN` to use a local engine binary. Otherwise the package
-downloads the matching release asset, verifies it against `SHA256SUMS`, and
-caches it under `~/.cache/b4n1/b4n1-regex/0.1.2/`.
+downloads the matching release asset, verifies it against the SHA-256 map
+embedded in the SDK, and caches it under `~/.cache/b4n1/b4n1-regex/0.1.2/`.
 
 Invalid patterns raise `B4n1Regex::Error` with the engine's typed
 `urn:b4n1:error:regex-*` code.

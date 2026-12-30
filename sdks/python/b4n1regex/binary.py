@@ -8,12 +8,23 @@ import sys
 import urllib.request
 from pathlib import Path
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 CRATE = "b4n1-regex"
 ASSET = "b4n1regex"
 PUBLISHED = ("linux-amd64", "linux-arm64", "linux-ia32",
              "macos-x64", "macos-arm64", "windows-amd64", "windows-ia32")
 DEFAULT_BASE = "https://github.com/B4N1-com/b4n1-regex/releases/download"
+CHECKSUMS = {
+    "0.1.3": {
+        "linux-amd64": "4c570d46b065b9e06def2d3a6840ca57d6f6b4a8ef5faf09dae7d1c8ec3192ba",
+        "linux-arm64": "6fe1cab7e19538bebd18f69eb9bbaf73168137cf69049b09024d172c9a81ad07",
+        "linux-ia32": "d2356f480dd199e110110144d660c0019ebb85ce6fe54ead541ea493dcef25fd",
+        "macos-x64": "58143cc48060f600e23aa9deb18152429d51fceeaa97590cf6137eb134287e34",
+        "macos-arm64": "5c2b1a7ab3535627564a24942b0c5a55d31f9f76598cbf1475d68b2a6e24a9a1",
+        "windows-amd64": "96c83b5eb5a64eee37405efecaddc1068ffe85b83efd2f5f58b5dc300b9e32d9",
+        "windows-ia32": "1e7fef5975b1ce54e93e662154ce88bbffd4ff194409570d3eff9092f1b21990",
+    },
+}
 
 
 def platform_key():
@@ -54,21 +65,13 @@ def _sha256(path):
     return digest.hexdigest()
 
 
-def _expected(sums_text, asset):
-    for line in sums_text.splitlines():
-        parts = line.split()
-        if len(parts) == 2 and parts[1].lstrip("*") == asset:
-            return parts[0].lower()
-    return None
-
-
 def resolve():
     """Return the engine binary path; raise RuntimeError when it cannot."""
     for var in ("B4N1_REGEX_BIN", "B4N1REGEX_BIN_PATH"):
         explicit = os.environ.get(var, "").strip()
         if explicit:
             if not (os.path.isfile(explicit) and os.access(explicit, os.X_OK)):
-                raise RuntimeError(f"{var}={explicit} is not an executable file")
+                raise RuntimeError(f"regex-binary-not-found: {var}={explicit} is not an executable file")
             return explicit
     plat = platform_key()
     if plat is None:
@@ -76,26 +79,26 @@ def resolve():
     asset = asset_name(plat)
     directory = _cache_dir() / plat
     binary = directory / asset
-    sums = directory / "SHA256SUMS"
     base = os.environ.get("B4N1_REGEX_RELEASE_BASE_URL", DEFAULT_BASE).rstrip("/")
-    if binary.is_file() and sums.is_file():
-        want = _expected(sums.read_text(), asset)
-        if want and want == _sha256(binary):
+    want = CHECKSUMS.get(VERSION, {}).get(plat)
+    if want is None:
+        raise RuntimeError(f"regex-checksum-missing: no embedded SHA-256 for {asset} "
+                           f"(v{VERSION}, {plat})")
+    if binary.is_file():
+        if want == _sha256(binary):
             return str(binary)
     directory.mkdir(parents=True, exist_ok=True)
     tag = f"{base}/v{VERSION}"
     try:
-        for name, target in ((asset, binary), ("SHA256SUMS", sums)):
-            with urllib.request.urlopen(f"{tag}/{name}", timeout=60) as response:
-                target.write_bytes(response.read())
+        with urllib.request.urlopen(f"{tag}/{asset}", timeout=60) as response:
+            binary.write_bytes(response.read())
     except Exception as error:
-        raise RuntimeError(f"could not download {asset} from {tag}: {error}; "
+        raise RuntimeError(f"regex-download-failed: could not download {asset} from {tag}: {error}; "
                            f"set B4N1_REGEX_BIN") from error
-    want = _expected(sums.read_text(), asset)
     got = _sha256(binary)
-    if want is None or want != got:
+    if want != got:
         binary.unlink(missing_ok=True)
-        raise RuntimeError(f"checksum mismatch for {asset}: expected {want}, got {got}")
+        raise RuntimeError(f"regex-checksum-mismatch: {asset} expected {want} and got {got}")
     os.chmod(binary, 0o755)
     return str(binary)
 

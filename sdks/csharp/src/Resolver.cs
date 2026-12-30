@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Runtime.InteropServices;
@@ -10,7 +12,7 @@ namespace B4n1Regex
     /// <summary>Locates the engine: explicit path, then verified release asset.</summary>
     internal static class Resolver
     {
-        public const string Version = "0.1.2";
+        public const string Version = "0.1.3";
         public const string Crate = "b4n1-regex";
         public const string Asset = "b4n1regex";
         public const string BinEnv = "B4N1_REGEX_BIN";
@@ -22,6 +24,17 @@ namespace B4n1Regex
         {
             "linux-amd64", "linux-arm64", "linux-ia32",
             "macos-x64", "macos-arm64", "windows-amd64", "windows-ia32",
+        };
+
+        private static readonly Dictionary<string, string> Checksums = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["linux-amd64"] = "4c570d46b065b9e06def2d3a6840ca57d6f6b4a8ef5faf09dae7d1c8ec3192ba",
+            ["linux-arm64"] = "6fe1cab7e19538bebd18f69eb9bbaf73168137cf69049b09024d172c9a81ad07",
+            ["linux-ia32"] = "d2356f480dd199e110110144d660c0019ebb85ce6fe54ead541ea493dcef25fd",
+            ["macos-x64"] = "58143cc48060f600e23aa9deb18152429d51fceeaa97590cf6137eb134287e34",
+            ["macos-arm64"] = "5c2b1a7ab3535627564a24942b0c5a55d31f9f76598cbf1475d68b2a6e24a9a1",
+            ["windows-amd64"] = "96c83b5eb5a64eee37405efecaddc1068ffe85b83efd2f5f58b5dc300b9e32d9",
+            ["windows-ia32"] = "1e7fef5975b1ce54e93e662154ce88bbffd4ff194409570d3eff9092f1b21990",
         };
 
         public static string PlatformKey()
@@ -69,16 +82,6 @@ namespace B4n1Regex
             }
         }
 
-        private static string Expected(string sumsText, string asset)
-        {
-            foreach (string raw in sumsText.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
-            {
-                string[] parts = raw.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-                if (parts.Length == 2 && parts[1].TrimStart('*') == asset) return parts[0].ToLowerInvariant();
-            }
-            return null;
-        }
-
         private static void Download(string url, string target)
         {
             using (HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(60) })
@@ -108,35 +111,53 @@ namespace B4n1Regex
             string asset = AssetName(platform);
             string dir = Path.Combine(CacheDir(), platform);
             string binary = Path.Combine(dir, asset);
-            string sums = Path.Combine(dir, "SHA256SUMS");
+            if (!Checksums.TryGetValue(platform, out string want))
+                throw new RegexError("regex-checksum-missing: no embedded SHA-256 for " + asset
+                                     + " (v" + Version + ", " + platform + ")");
             string baseUrl = Environment.GetEnvironmentVariable(BaseEnv);
             if (string.IsNullOrWhiteSpace(baseUrl)) baseUrl = DefaultBase;
             baseUrl = baseUrl.TrimEnd('/');
             try
             {
-                if (File.Exists(binary) && File.Exists(sums))
-                {
-                    string wantCached = Expected(File.ReadAllText(sums), asset);
-                    if (wantCached != null && wantCached == Sha256(binary)) return binary;
-                }
+                if (File.Exists(binary) && want == Sha256(binary)) { if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) { try { var _c = Process.Start(new ProcessStartInfo { FileName = "/bin/chmod", Arguments = "755 \"" + binary + "\"", UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true }); _c?.WaitForExit(5000); } catch { } } return binary; }
                 Directory.CreateDirectory(dir);
                 string tag = baseUrl + "/v" + Version;
                 try
                 {
                     Download(tag + "/" + asset, binary);
-                    Download(tag + "/SHA256SUMS", sums);
                 }
                 catch (Exception error)
                 {
                     throw new RegexError("regex-download-failed: could not fetch " + asset + " from " + tag
                                          + " (" + error.Message + "); set " + BinEnv);
                 }
-                string want = Expected(File.ReadAllText(sums), asset);
                 string got = Sha256(binary);
-                if (want == null || want != got)
+                if (want != got)
                 {
                     if (File.Exists(binary)) File.Delete(binary);
                     throw new RegexError("regex-checksum-mismatch: expected " + want + " got " + got);
+                }
+                // netstandard2.0 has no File.SetUnixFileMode: without the exec bit
+                // the cached binary cannot run. Use chmod when it is available.
+                if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                {
+                    try
+                    {
+                        var chmod = Process.Start(new ProcessStartInfo
+                        {
+                            FileName = "/bin/chmod",
+                            Arguments = "755 \"" + binary + "\"",
+                            UseShellExecute = false,
+                            CreateNoWindow = true,
+                            RedirectStandardOutput = true,
+                            RedirectStandardError = true
+                        });
+                        chmod?.WaitForExit(5000);
+                    }
+                    catch
+                    {
+                        // if chmod is missing the engine start error names the cause
+                    }
                 }
                 return binary;
             }

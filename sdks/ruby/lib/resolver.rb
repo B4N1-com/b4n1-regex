@@ -8,11 +8,23 @@ require "uri"
 module B4n1Regex
   # Locates the engine: explicit path, then verified release asset cached.
   module Resolver
-    VERSION = "0.1.2"
+    VERSION = "0.1.3"
     CRATE = "b4n1-regex"
     ASSET = "b4n1regex"
     PUBLISHED = %w[linux-amd64 linux-arm64 linux-ia32 macos-x64 macos-arm64
                    windows-amd64 windows-ia32].freeze
+
+    EMBEDDED_SHA256 = {
+      "0.1.3" => {
+        "linux-amd64" => "4c570d46b065b9e06def2d3a6840ca57d6f6b4a8ef5faf09dae7d1c8ec3192ba",
+        "linux-arm64" => "6fe1cab7e19538bebd18f69eb9bbaf73168137cf69049b09024d172c9a81ad07",
+        "linux-ia32" => "d2356f480dd199e110110144d660c0019ebb85ce6fe54ead541ea493dcef25fd",
+        "macos-x64" => "58143cc48060f600e23aa9deb18152429d51fceeaa97590cf6137eb134287e34",
+        "macos-arm64" => "5c2b1a7ab3535627564a24942b0c5a55d31f9f76598cbf1475d68b2a6e24a9a1",
+        "windows-amd64" => "96c83b5eb5a64eee37405efecaddc1068ffe85b83efd2f5f58b5dc300b9e32d9",
+        "windows-ia32" => "1e7fef5975b1ce54e93e662154ce88bbffd4ff194409570d3eff9092f1b21990",
+      },
+    }.freeze
     DEFAULT_BASE = "https://github.com/B4N1-com/b4n1-regex/releases/download"
 
     module_function
@@ -55,14 +67,6 @@ module B4n1Regex
       Digest::SHA256.hexdigest(File.binread(path))
     end
 
-    def expected(sums_text, asset)
-      sums_text.each_line do |line|
-        parts = line.strip.split(/\s+/)
-        return parts[0].downcase if parts.length == 2 && parts[1].sub(/\A\*/, "") == asset
-      end
-      nil
-    end
-
     def download(url, target, limit = 5)
       raise "too many redirects" if limit.zero?
 
@@ -95,28 +99,36 @@ module B4n1Regex
       asset = asset_name(plat)
       dir = File.join(cache_dir, plat)
       binary = File.join(dir, asset)
-      sums = File.join(dir, "SHA256SUMS")
       base = ENV.fetch("B4N1_REGEX_RELEASE_BASE_URL", DEFAULT_BASE).sub(%r{/+\z}, "")
-      if File.file?(binary) && File.file?(sums)
-        want = expected(File.read(sums), asset)
-        return binary if want && want == sha256(binary)
+      want = EMBEDDED_SHA256.dig(VERSION, plat)
+      unless want
+        raise "regex-checksum-missing: no embedded SHA-256 for #{asset} (v#{VERSION}, #{plat})"
+      end
+      if File.file?(binary) && sha256(binary) == want
+        File.chmod(0o755, binary)
+        return binary
       end
       FileUtils.mkdir_p(dir)
       tag = "#{base}/v#{VERSION}"
       begin
         download("#{tag}/#{asset}", binary)
-        download("#{tag}/SHA256SUMS", sums)
       rescue StandardError => e
-        raise "could not fetch #{asset} from #{tag}: #{e.message}; set B4N1_REGEX_BIN"
+        raise "regex-download-failed: could not fetch #{asset} from #{tag}: #{e.message}; set B4N1_REGEX_BIN"
       end
-      want = expected(File.read(sums), asset)
       got = sha256(binary)
-      unless want && want == got
+      unless want == got
         File.delete(binary) if File.exist?(binary)
-        raise "checksum mismatch for #{asset}: expected #{want.inspect}, got #{got}"
+        raise "regex-checksum-mismatch: #{asset} expected #{want}, got #{got}"
       end
       File.chmod(0o755, binary)
       binary
     end
+  end
+end
+
+# Standard top-level resolver name shared by the other SDKs.
+module B4n1RegexResolver
+  def self.binary_path
+    B4n1Regex::Resolver.resolve
   end
 end

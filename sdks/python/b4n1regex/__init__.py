@@ -2,14 +2,14 @@
 
 Every call spawns the `b4n1-regex` binary: the engine is the single source of
 truth. Set `B4N1_REGEX_BIN` to a built binary, or let the wrapper download the
-release asset verified against `SHA256SUMS` and cache it.
+release asset verified against the embedded SHA-256 map and cache it.
 """
 
 import subprocess
 
 from .binary import get_b4n1regex_binary, get_b4n1regex_version, resolve, run
 
-SDK_VERSION = "0.1.2"
+SDK_VERSION = "0.1.3"
 __version__ = SDK_VERSION
 __author__ = "Bani Montoya"
 

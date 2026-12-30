@@ -3,7 +3,7 @@
  * Resolver — where the engine comes from when the package does not embed it.
  *
  * B4N1_REGEX_BIN always wins (offline gate). Otherwise the release asset of
- * tag v0.1.2 is downloaded, verified against its SHA256SUMS, and cached.
+ * tag v0.1.3 is downloaded, verified against the embedded SHA-256 map, and cached.
  */
 declare(strict_types=1);
 
@@ -11,12 +11,19 @@ namespace B4n1Regex;
 
 final class ResolverError extends \RuntimeException
 {
+    public string $errorCode;
+
+    public function __construct(string $code, string $message)
+    {
+        parent::__construct("$code: $message");
+        $this->errorCode = $code;
+    }
 }
 
 final class Resolver
 {
     public const CRATE = 'b4n1-regex';
-    public const VERSION = '0.1.2';
+    public const VERSION = '0.1.3';
     public const BIN_ENV = 'B4N1_REGEX_BIN';
     public const LEGACY_ENV = 'B4N1REGEX_BIN_PATH';
     public const CACHE_ENV = 'B4N1_REGEX_CACHE_DIR';
@@ -25,6 +32,23 @@ final class Resolver
     public const ASSET = 'b4n1regex';
     public const PUBLISHED = ['linux-amd64', 'linux-arm64', 'linux-ia32',
                               'macos-x64', 'macos-arm64', 'windows-amd64', 'windows-ia32'];
+
+    private const CHECKSUMS = [
+        '0.1.3' => [
+            'linux-amd64' => '4c570d46b065b9e06def2d3a6840ca57d6f6b4a8ef5faf09dae7d1c8ec3192ba',
+            'linux-arm64' => '6fe1cab7e19538bebd18f69eb9bbaf73168137cf69049b09024d172c9a81ad07',
+            'linux-ia32' => 'd2356f480dd199e110110144d660c0019ebb85ce6fe54ead541ea493dcef25fd',
+            'macos-x64' => '58143cc48060f600e23aa9deb18152429d51fceeaa97590cf6137eb134287e34',
+            'macos-arm64' => '5c2b1a7ab3535627564a24942b0c5a55d31f9f76598cbf1475d68b2a6e24a9a1',
+            'windows-amd64' => '96c83b5eb5a64eee37405efecaddc1068ffe85b83efd2f5f58b5dc300b9e32d9',
+            'windows-ia32' => '1e7fef5975b1ce54e93e662154ce88bbffd4ff194409570d3eff9092f1b21990',
+        ],
+    ];
+
+    private static function embeddedSha256(string $version, string $plat): ?string
+    {
+        return self::CHECKSUMS[$version][$plat] ?? null;
+    }
 
     public static function platformKey(): ?string
     {
@@ -86,13 +110,14 @@ final class Resolver
         $asset = self::assetName($plat);
         $dir = self::cacheRoot() . "/$plat";
         $file = "$dir/$asset";
-        $sums = "$dir/SHA256SUMS";
         $base = rtrim((string) (getenv(self::BASE_ENV) ?: self::DEFAULT_BASE), '/');
-        if (is_file($file) && is_file($sums)) {
-            $want = self::readSums((string) file_get_contents($sums), $asset);
-            if ($want !== null && hash_equals($want, (string) hash_file('sha256', $file))) {
-                return $file;
-            }
+        $want = self::embeddedSha256(self::VERSION, $plat);
+        if ($want === null) {
+            throw new ResolverError('regex-checksum-missing', "no embedded SHA-256 for $asset (v" . self::VERSION . ", $plat)");
+        }
+        if (is_file($file) && hash_equals($want, (string) hash_file('sha256', $file))) {
+            @chmod($file, 0755);
+            return $file;
         }
         if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
             throw new ResolverError('regex-download-failed', "cannot create $dir");
@@ -100,37 +125,23 @@ final class Resolver
         $tag = $base . '/v' . self::VERSION;
         try {
             self::download("$tag/$asset", $file);
-            self::download("$tag/SHA256SUMS", $sums);
         } catch (\Throwable $e) {
             throw new ResolverError(
                 'regex-download-failed',
                 "cannot download $asset from $tag ({$e->getMessage()}); set " . self::BIN_ENV
             );
         }
-        $want = self::readSums((string) file_get_contents($sums), $asset);
         $got = (string) hash_file('sha256', $file);
-        if ($want === null || !hash_equals($want, $got)) {
+        if (!hash_equals($want, $got)) {
             @unlink($file);
             throw new ResolverError(
                 'regex-checksum-mismatch',
-                "$asset expected " . ($want ?? '<missing>') . " got $got; not executing"
+                "$asset expected $want got $got; not executing"
             );
         }
         @chmod($file, 0755);
 
         return $file;
-    }
-
-    private static function readSums(string $text, string $asset): ?string
-    {
-        foreach (preg_split('/\r?\n/', $text) ?: [] as $line) {
-            $parts = preg_split('/\s+/', trim($line)) ?: [];
-            if (count($parts) === 2 && ltrim($parts[1], '*') === $asset) {
-                return strtolower($parts[0]);
-            }
-        }
-
-        return null;
     }
 
     private static function download(string $url, string $target): void

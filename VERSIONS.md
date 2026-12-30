@@ -1,8 +1,12 @@
 # Release history — b4n1-regex
 
-The current release is **0.1.2**. Every language package on every channel
+The current release is **0.1.3**. Every language package on every channel
 carries the same version and downloads the prebuilt engine for its platform on
 first use, so nothing is compiled on the client machine.
+
+## 0.1.3 — 2026-12-30
+
+- Patch bump (chmod cache-hit fix): SDK wrappers and engine version aligned to 0.1.3.
 
 ## 0.1.2 — 2026-12-26
 

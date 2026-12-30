@@ -1,7 +1,7 @@
 B4N1-REGEX — END USER LICENSE AGREEMENT (BINARIES)
 =================================================
 
-Version: 1.0 | Effective: 2026-12-08 | Applies to: b4n1-regex 0.1.0+
+Version: 1.0 | Effective: 2026-12-08 | Applies to: b4n1-regex 0.1.2+
 
 This End User License Agreement ("EULA") governs your use of the B4N1
 BINARY ARTIFACTS of b4n1-regex — the precompiled `b4n1-regex` executable and
