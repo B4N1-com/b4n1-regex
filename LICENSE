@@ -8,8 +8,8 @@ License text copyright (c) 2017 MariaDB Corporation Ab, All Rights Reserved.
 Parameters
 
 Licensor:             B4N1 (b4n1.com)
-Licensed Work:        b4n1-regex — A regular-expression engine that cannot be made to hang
-                      (Thompson NFA, bounded steps).
+Licensed Work:        b4n1-regex — A regex engine that cannot hang: Thompson NFA, no backtracking.
+                      compressed before encryption (Argon2id + XChaCha20-Poly1305).
 Additional Use Grant: You may use the Licensed Work in production, free of
                       charge, provided that your organization's total annual
                       gross revenue does not exceed USD $100,000. Organizations
